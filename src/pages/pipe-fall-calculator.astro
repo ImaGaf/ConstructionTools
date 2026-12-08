@@ -14,7 +14,7 @@ const toc: TocItem[] = [
 const faqs: Faq[] = [
   {
     q: 'What is the minimum fall for a 100 mm sewer pipe in Australia?',
-    a: 'The commonly cited minimum grade for a DN100 sanitary drain under AS/NZS 3500.2 is 1.65%, about 1 in 60. That is 16.5 mm of fall for every metre of pipe, so a 10 m run needs at least 165 mm of fall. Some conditions allow a different grade, so confirm with your plumber.',
+    a: 'The minimum grade for a DN100 sanitary drain under AS/NZS 3500.2 is 1.65%, about 1 in 60. That is 16.5 mm of fall for every metre of pipe, so a 10 m run needs at least 165 mm of fall. Some conditions allow a different grade, so confirm with your plumber.',
   },
   {
     q: 'How do I convert 1 in 60 to a percentage?',
@@ -26,7 +26,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'How much fall does a 150 mm drain need?',
-    a: 'The commonly cited minimum for a DN150 sanitary drain is 1%, or 1 in 100. That is 10 mm per metre, so a 20 m run needs at least 200 mm of fall.',
+    a: 'The minimum for a DN150 sanitary drain is 1%, or 1 in 100. That is 10 mm per metre, so a 20 m run needs at least 200 mm of fall.',
   },
   {
     q: 'Can I lay my own sewer or drain pipes?',
@@ -41,7 +41,7 @@ import DiagramDefs from '../components/DiagramDefs.astro';
   description="Free pipe fall calculator for Australian drains. Work out fall, grade or run length, convert % to 1 in X, and compare with minimum grades by pipe size."
   h1="Pipe Fall Calculator"
   lede="Work out the fall, grade or maximum run length of a drain or sewer pipe. Enter grades as a percentage, 1 in X or mm per metre, and check them against common minimums by pipe size."
-  updated="2026-11-19"
+  updated="2026-12-07"
   quickAnswer="fall = length × grade. A 10 m DN100 drain at the commonly cited minimum of 1.65% (about 1 in 60) needs 165 mm of fall, a DN65 at 2.5% needs 250 mm and a DN150 at 1% needs 100 mm."
   toc={toc}
   faqs={faqs}
@@ -187,7 +187,8 @@ import DiagramDefs from '../components/DiagramDefs.astro';
     <h2>Minimum grade for drains and sewer pipes in Australia</h2>
     <p>
       Sanitary drainage in Australia is covered by the Plumbing Code of Australia and
-      AS/NZS 3500.2. These are the minimum grades most often quoted from it for sanitary drains:
+      AS/NZS 3500.2. These are the minimum grades for sanitary drains in AS/NZS 3500.2:2021,
+      as reproduced by the Australian Building Codes Board and plumbing training material:
     </p>
     <div class="table-card">
       <table>
@@ -199,6 +200,12 @@ import DiagramDefs from '../components/DiagramDefs.astro';
         </tbody>
       </table>
     </div>
+    <p class="note">
+      Sources (checked 7 December 2026): ABCB, <a href="https://www.abcb.gov.au/sites/default/files/resources/2022/ABCB%20Sanitary%20Plumbing%20and%20Drainage%20Pipe%20Sizing%20Phase%201%20Report%20Rev%202.pdf" rel="noopener">Sanitary Plumbing and Drainage Pipe Sizing report</a>, Table 5 (DN65 2.50%, DN100 1.65%);
+      RMIT plumbing toolbox, <a href="https://www.dlsweb.rmit.edu.au/Toolbox/plumbing/toolbox12_01/units/cpcpdr4001a_sanitary/03_size/page_001.htm" rel="noopener">Grade and fall</a> (DN65 1 in 40, DN100 1 in 60);
+      CCC Engineering, <a href="https://cccengineering.com.au/design-memos/sanitary-plumbing-drainage-design/" rel="noopener">Sanitary plumbing and drainage design</a> (DN150 1.00%).
+      We could not check the 2025 edition directly because the standard is paid; confirm with your plumber.
+    </p>
     <p>
       The standard has exceptions and other rules that a minimum grade alone doesn't capture,
       such as how branches join a drain, depth of cover, and different requirements for

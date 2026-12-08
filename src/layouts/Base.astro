@@ -142,5 +142,25 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       </div>
       <div class="footer-base"><div class="wrap"><span>© {new Date().getFullYear()} {SITE.name} · Made for Australia</span><a href="#content">Back to top ↑</a></div></div>
     </footer>
+    <script is:inline>
+      // Tablas que se desplazan en horizontal: enfocables con teclado y con nombre (accesibilidad)
+      (function () {
+        function mark() {
+          document.querySelectorAll('.table-card').forEach(function (t) {
+            var scroll = t.scrollWidth > t.clientWidth + 1;
+            if (scroll) {
+              t.tabIndex = 0;
+              t.setAttribute('role', 'region');
+              var h = t.closest('section') && t.closest('section').querySelector('h2');
+              t.setAttribute('aria-label', (h ? h.textContent : 'Table') + ' (scrolls sideways)');
+            } else if (t.getAttribute('role') === 'region') {
+              t.removeAttribute('tabindex'); t.removeAttribute('role'); t.removeAttribute('aria-label');
+            }
+          });
+        }
+        mark();
+        window.addEventListener('resize', mark);
+      })();
+    </script>
   </body>
 </html>

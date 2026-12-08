@@ -61,8 +61,9 @@ import DiagramDefs from '../components/DiagramDefs.astro';
     </div>
   </section>
 
-  <section class="cats" aria-label="Categories">
+  <section class="cats" aria-labelledby="cats-h">
     <div class="wrap">
+      <h2 class="sr-only" id="cats-h">Calculator categories</h2>
       <div class="cats-grid">
         {featured && (
           <a class="ph cat-tile feat" href={`/${featured.slug}/`}>
@@ -115,10 +116,10 @@ import DiagramDefs from '../components/DiagramDefs.astro';
         <h2 id="how-h">From tape measure to <em>quote</em></h2>
       </div>
       <ol>
-        <li><span class="bignum" aria-hidden="true">01</span><Icon name="ruler" size={40} stroke={1.6} /><h3>Measure</h3><p>Metres and millimetres, the way they're written on your plans. Defaults use common Australian sizes.</p></li>
-        <li><span class="bignum" aria-hidden="true">02</span><Icon name="grid" size={40} stroke={1.6} /><h3>Calculate</h3><p>Results update as you type, drawn to scale with your numbers.</p></li>
-        <li><span class="bignum" aria-hidden="true">03</span><Icon name="check" size={40} stroke={1.6} /><h3>Check the working</h3><p>Every result shows the formula, and cost pages list their sources.</p></li>
-        <li><span class="bignum" aria-hidden="true">04</span><Icon name="file" size={40} stroke={1.6} /><h3>Save &amp; compare</h3><p>Download your estimate as PDF or Excel, or share the link with your tradie.</p></li>
+        <li><span class="bignum" aria-hidden="true" data-n="01"></span><Icon name="ruler" size={40} stroke={1.6} /><h3>Measure</h3><p>Metres and millimetres, the way they're written on your plans. Defaults use common Australian sizes.</p></li>
+        <li><span class="bignum" aria-hidden="true" data-n="02"></span><Icon name="grid" size={40} stroke={1.6} /><h3>Calculate</h3><p>Results update as you type, drawn to scale with your numbers.</p></li>
+        <li><span class="bignum" aria-hidden="true" data-n="03"></span><Icon name="check" size={40} stroke={1.6} /><h3>Check the working</h3><p>Every result shows the formula, and cost pages list their sources.</p></li>
+        <li><span class="bignum" aria-hidden="true" data-n="04"></span><Icon name="file" size={40} stroke={1.6} /><h3>Save &amp; compare</h3><p>Download your estimate as PDF or Excel, or share the link with your tradie.</p></li>
       </ol>
     </div>
   </section>

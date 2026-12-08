@@ -59,10 +59,11 @@ import DiagramDefs from '../components/DiagramDefs.astro';
   description="Free kitchen renovation cost calculator for Australia. Estimate by finish level, benchtop and size, see the breakdown, and swap in your own quotes."
   h1="Kitchen Renovation Cost Calculator"
   lede="Estimate what your kitchen renovation will cost in Australia, item by item. Choose the finish level, benchtop and scope, then replace any line with a real quote."
-  updated="2026-11-19"
+  updated="2026-12-07"
   quickAnswer="most Australian kitchen renovations cost about $12,000–$25,000 at budget level, $25,000–$45,000 for mid-range and $45,000–$80,000 for premium, before contingency. A typical mid-range kitchen with 6 m of porcelain benchtop and new appliances comes to around $39,000, or about $45,000 with a 15% contingency."
   toc={toc}
   faqs={faqs}
+  prices={{ sources: 'whatsthedamage.com.au national kitchen table (verified Dec 2026) and Three Birds Renovations', checked: '7 Dec 2026' }}
   cta={{ title: 'Ready to get quotes?', sub: 'Compare at least three licensed kitchen renovators', href: '#before-you-start' }}
 >
   <!-- ───────── Entradas ───────── -->
@@ -224,7 +225,7 @@ import DiagramDefs from '../components/DiagramDefs.astro';
       </table>
     </div>
     <p class="note">
-      Ranges from whatsthedamage.com.au (Nov 2026). Three Birds Renovations gives similar brackets
+      Ranges from whatsthedamage.com.au (verified Dec 2026). Three Birds Renovations gives similar brackets
       ($15,000–$30,000 budget, $35,000–$65,000 mid-range, $65,000+ high-end), and Canstar cites
       hipages at $15,000–$40,000 for most jobs. See <a href="#how-we-estimate">how we estimate</a>.
       Renovating a bathroom too? Use the <a href="/bathroom-renovation-cost-calculator/">bathroom renovation cost calculator</a>.
@@ -250,7 +251,7 @@ import DiagramDefs from '../components/DiagramDefs.astro';
         </tbody>
       </table>
     </div>
-    <p class="note">Figures from whatsthedamage.com.au (Nov 2026), prices including GST.</p>
+    <p class="note">Figures from whatsthedamage.com.au's national table (verified Dec 2026), prices including GST.</p>
     <p>
       Cabinetry usually takes 30–40% of the budget and labour across all trades 40–50%, according
       to Three Birds Renovations. That is why keeping the existing carcasses and changing only the
@@ -331,12 +332,12 @@ import DiagramDefs from '../components/DiagramDefs.astro';
       <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Cabinetry and splashback:</strong> whatsthedamage.com.au's budget, mid and premium figures, which we treat as a 6 m benchtop run and scale to your length. The scaling is our assumption.</span></li>
       <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Benchtop:</strong> length × 0.65 m (600 mm bench plus overhang) × the low, typical or high price per m² for your material and level.</span></li>
       <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Appliances, plumbing, electrical and demolition:</strong> fixed figures by level from the breakdown above. <strong>Flooring:</strong> your floor area × the per-m² rate.</span></li>
-      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Wall removal:</strong> the low end, middle and high end of the published ranges for budget, mid and premium. <strong>Council fees:</strong> $500, $1,250 or $2,000, from Three Birds Renovations' $500–$2,000+ range.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Wall removal:</strong> the low end, middle and high end of the published ranges for budget, mid and premium. <strong>Council fees:</strong> $500, $1,250 or $2,000, from Three Birds Renovations' $500–$2,000+ range; the middle figure is ours.</span></li>
       <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Engineered stone ban:</strong> checked against Safe Work Australia's prohibition page (Asbestos and Silica Safety and Eradication Agency) in November 2026.</span></li>
     </ul>
     <p class="note" style="margin-top: 16px;">
-      Sources (accessed November 2026):
-      <a href="https://whatsthedamage.com.au/" rel="noopener">whatsthedamage.com.au</a> kitchen cost guides (Nov 2026),
+      Sources (re-checked 7 December 2026; every whatsthedamage.com.au figure above matches its national table, verified by the site in December 2026):
+      <a href="https://whatsthedamage.com.au/kitchen-renovation-cost/" rel="noopener">whatsthedamage.com.au kitchen renovation cost</a>,
       <a href="https://www.threebirdsrenovations.com/" rel="noopener">Three Birds Renovations</a> (Jul 2026),
       <a href="https://www.canstar.com.au/" rel="noopener">Canstar</a> (Jul 2026),
       <a href="https://www.asbestossafety.gov.au/silicasafety/about-silica/working-silica/engineered-stone-prohibition" rel="noopener">Engineered stone prohibition</a>.

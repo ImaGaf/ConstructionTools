@@ -14,7 +14,7 @@ const toc: TocItem[] = [
 const faqs: Faq[] = [
   {
     q: 'How much does it cost to renovate a house in Australia?',
-    a: 'It depends far more on scope than on house size. A cosmetic refresh of paint, flooring and fittings can cost tens of thousands, while Three Birds Renovations puts a full house refresh with no structural changes at $120,000–$300,000+ in 2026. With the calculator, a mid-range refresh of a three-bedroom house with a new kitchen, two bathrooms, laundry, living area and three bedrooms comes to about $150,000 including a 15% contingency.',
+    a: 'It depends far more on scope than on house size. A cosmetic refresh of paint, flooring and fittings can cost tens of thousands, while Three Birds Renovations puts a full house refresh with no structural changes at $120,000–$300,000+ in 2026. With the calculator, a mid-range refresh of a three-bedroom house with a new kitchen, two bathrooms, laundry, living area and three bedrooms comes to about $149,000 including a 15% contingency.',
   },
   {
     q: 'What is the renovation cost per square metre in Australia?',
@@ -22,7 +22,7 @@ const faqs: Faq[] = [
   },
   {
     q: 'How much does a kitchen and bathroom renovation cost together?',
-    a: 'Three Birds Renovations gives $50,000–$120,000+ for a kitchen and bathroom combined in 2026. Using this calculator’s typical figures, one mid-range kitchen ($35,000) and one mid-range bathroom ($27,500) come to $62,500 before contingency.',
+    a: 'Three Birds Renovations gives $50,000–$120,000+ for a kitchen and bathroom combined in 2026. Using this calculator’s typical figures, one mid-range kitchen ($35,000) and one mid-range bathroom ($27,000) come to $62,000 before contingency.',
   },
   {
     q: 'How much contingency should I add to a renovation budget?',
@@ -51,9 +51,10 @@ const QUOTE_ROWS: { key: string; label: string }[] = [
   h1="Home Renovation Cost Calculator"
   lede="Estimate what your home renovation will cost in Australia. Build the budget room by room, or price a major renovation per square metre, then replace any line with a real quote."
   updated="2026-12-07"
-  quickAnswer="a mid-range refresh of a three-bedroom Australian house with a new kitchen, two bathrooms, laundry, living area and three bedrooms comes to about $130,500, or roughly $150,000 with a 15% contingency. Major renovations are usually quoted per square metre: about $2,800–$4,500 per m² for mid-range work in 2026."
+  quickAnswer="a mid-range refresh of a three-bedroom Australian house with a new kitchen, two bathrooms, laundry, living area and three bedrooms comes to about $129,500, or roughly $149,000 with a 15% contingency. Major renovations are usually quoted per square metre: about $2,800–$4,500 per m² for mid-range work in 2026."
   toc={toc}
   faqs={faqs}
+  prices={{ sources: 'Your Property Guide (Sep 2026), Three Birds Renovations and whatsthedamage.com.au (2026)', checked: '7 Dec 2026' }}
   cta={{ title: 'Ready to get quotes?', sub: 'Compare at least three licensed builders or renovators', href: '#budgeting' }}
 >
   <div slot="inputs">
@@ -266,7 +267,7 @@ const QUOTE_ROWS: { key: string; label: string }[] = [
   <section id="how-we-estimate">
     <h2>How we estimate</h2>
     <ul class="checklist">
-      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Kitchen and bathroom:</strong> the middle of the published range for the level you pick, the same ranges as our kitchen and bathroom calculators.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Kitchen and bathroom:</strong> whatsthedamage.com.au's typical figure for the level you pick (kitchen $18,000, $35,000 or $60,000; bathroom $15,000, $27,000 or $42,000), from the same national tables as our kitchen and bathroom calculators.</span></li>
       <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Laundry and living areas:</strong> only one published range exists for each, so cosmetic uses its low end, mid-range its middle and premium its high end. <strong>Bedrooms:</strong> the middle of Canstar's range for cosmetic, then the middle and high end of Three Birds' range.</span></li>
       <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Roof and insulation:</strong> the low end, middle and high end of whatsthedamage.com.au's Melbourne ranges for a Colorbond roof ($14,700–$31,500) and ceiling insulation ($1,250–$4,200). Its Sydney roof range is higher ($16,100–$34,500) and Hobart's lower ($12,600–$27,000).</span></li>
       <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Per m²:</strong> floor area × the middle of Your Property Guide's range for the level, with the range shown under the result.</span></li>
@@ -276,8 +277,8 @@ const QUOTE_ROWS: { key: string; label: string }[] = [
       Sources (checked 7 December 2026):
       <a href="https://www.yourpropertyguide.com.au/guides/renovation-cost-australia-2026" rel="noopener">Your Property Guide, Renovation cost Australia 2026</a> (figures at 30 Sep 2026, citing Archicentre Australia, Caulfield Krivanek Architecture, Canstar and others),
       <a href="https://www.threebirdsrenovations.com/blog/how-much-does-a-home-renovation-cost-in-2026" rel="noopener">Three Birds Renovations, home renovation cost 2026</a>,
-      <a href="https://whatsthedamage.com.au/homeowner-hub/full-home-renovation-cost-australia/" rel="noopener">whatsthedamage.com.au, full home renovation cost</a>.
-      Kitchen and bathroom ranges as listed on our kitchen and bathroom calculators.
+      <a href="https://whatsthedamage.com.au/homeowner-hub/full-home-renovation-cost-australia/" rel="noopener">whatsthedamage.com.au, full home renovation cost</a>,
+      <a href="https://whatsthedamage.com.au/kitchen-renovation-cost/" rel="noopener">kitchen</a> and <a href="https://whatsthedamage.com.au/bathroom-renovation-cost/" rel="noopener">bathroom</a> national tables (verified Dec 2026).
       Prices include GST where the source says so. Estimates are a guide only and do not replace quotes.
     </p>
   </section>
@@ -296,6 +297,9 @@ const QUOTE_ROWS: { key: string; label: string }[] = [
   const KITCHEN: Band[] = [[12000, 25000], [25000, 45000], [45000, 80000]];
   // Baño: Canstar / Three Birds / Domain (igual que la calculadora de baño)
   const BATH: Band[] = [[10000, 20000], [20000, 35000], [35000, 55000]];
+  // Cifra "typical" de whatsthedamage para cada nivel (tablas nacionales, verificadas dic 2026)
+  const KITCHEN_TYP = [18000, 35000, 60000];
+  const BATH_TYP = [15000, 27000, 42000];
   // Lavandería: Archicentre 2026 vía Your Property Guide, un solo rango
   const LAUNDRY: Band = [10000, 19000];
   // Living: Canstar (ene 2025) vía Your Property Guide, un solo rango
@@ -398,8 +402,8 @@ const QUOTE_ROWS: { key: string; label: string }[] = [
         lines.push({ key, n, own, value: own ? num(s[`q-${key}`]) : est, lo: band[0] * n * (1 + regional), hi: band[1] * n * (1 + regional) });
       };
       const cnt = (k: string) => Math.max(0, Math.round(num(s[k])));
-      add('kitchen', cnt('kitchen'), KITCHEN[i], mid(KITCHEN[i]));
-      add('bath', cnt('bath'), BATH[i], mid(BATH[i]));
+      add('kitchen', cnt('kitchen'), KITCHEN[i], KITCHEN_TYP[i]);
+      add('bath', cnt('bath'), BATH[i], BATH_TYP[i]);
       add('laundry', cnt('laundry'), LAUNDRY, pick(LAUNDRY, i));
       add('living', cnt('living'), LIVING, pick(LIVING, i));
       add('bed', cnt('bed'), BED[i], i === 2 ? BED[i][1] : mid(BED[i]));

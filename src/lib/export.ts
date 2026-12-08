@@ -87,7 +87,7 @@ function readResults(root: HTMLElement) {
     if (!row) return;
     breakdown.push({ label: clean(row.firstElementChild?.textContent), value: clean(row.querySelector('strong')?.textContent) });
   });
-  root.querySelectorAll<HTMLElement>('.range-note, .alert, .hint').forEach((n) => {
+  root.querySelectorAll<HTMLElement>('.range-note, .alert, .hint, .price-source p').forEach((n) => {
     if (visible(n) && clean(n.textContent)) notes.push(clean(n.textContent));
   });
   const working = clean(root.querySelector('.working')?.textContent);

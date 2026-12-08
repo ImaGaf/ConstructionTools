@@ -26,8 +26,10 @@ interface Props {
   toc: TocItem[]; // secciones del artículo (sin FAQ ni relacionadas)
   faqs: Faq[];
   cta?: { title: string; sub: string; href: string };
+  // Aviso visible de fuentes de precios junto al resultado (también sale en PDF/Excel)
+  prices?: { sources?: string; checked?: string; anchor?: string; yours?: boolean };
 }
-const { slug, title, description, h1, lede, updated, quickAnswer, toc, faqs, cta } = Astro.props;
+const { slug, title, description, h1, lede, updated, quickAnswer, toc, faqs, cta, prices } = Astro.props;
 const tool = getTool(slug);
 const category = tool ? getCategory(tool.category) : undefined;
 const pageUrl = new URL(`/${slug}/`, Astro.site).href;
@@ -112,6 +114,16 @@ const schema = [
       <aside class="calc-result" id="result" aria-label="Result">
         <div class="result-card">
           <slot name="result" />
+          {prices && (
+            <div class="price-source" role="note">
+              <Icon name="info" size={18} />
+              {prices.yours ? (
+                <p><strong>Costs use the price you enter.</strong> Prices change and vary by area, so check current prices with your local supplier before you order.</p>
+              ) : (
+                <p><strong>Where the prices come from:</strong> {prices.sources}, checked {prices.checked}. Prices change and vary by area: treat this as a guide and confirm with local suppliers and licensed tradespeople before you buy or sign anything. <a href={`#${prices.anchor ?? 'how-we-estimate'}`}>How we estimate</a></p>
+              )}
+            </div>
+          )}
         </div>
         <div class="export-bar">
           <p class="k">Save this estimate</p>
