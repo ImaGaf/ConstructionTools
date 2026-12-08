@@ -79,6 +79,11 @@ brick calculator, stair calculator, roof pitch calculator, septic tank size,
 pipe size calculator, water pressure calculator, pipe fall calculator (**Built** `/pipe-fall-calculator/`, volume not measured yet: also check "pipe gradient calculator", "drain fall calculator"),
 backflow testing cost, as3500, heat pump vs solar hot water.
 
+## From Search Console (7 Dec 2026)
+
+- renovation cost calculator / home renovation calculator / renovation estimator (+ australia): ~250 impressions over 28 queries, pos ~82, no dedicated page → **Built** `/renovation-cost-calculator/` (7 Dec).
+- road base / crushed rock / sandy loam / rubble calculator: covered by the gravel calculator (title and section updated 7 Dec).
+
 ## Build order
 
 1. concrete calculator — done (updated with the concrete cluster, 18 Nov)

@@ -78,6 +78,7 @@ Investigación (Semrush gratis, 10 búsquedas al día):
 - [ ] Revisar las "Questions" de cada palabra clave: cada una es una FAQ o una guía
 
 Páginas candidatas (decidir con los datos):
+- [x] Renovation cost calculator (whole house, room by room o por m²) — `/renovation-cost-calculator/`, 7 Dec, por datos de Search Console (~250 impresiones de "renovation cost calculator" sin página propia). Rangos pendientes de revisión de Oswaldo
 - [ ] Retaining wall cost / calculator
 - [ ] Decking calculator
 - [x] Gravel, soil, sand y mulch calculator (`/gravel-calculator/`, 22 Nov: una herramienta con selector de material)

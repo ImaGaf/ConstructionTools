@@ -29,7 +29,7 @@ export const SITE = {
 };
 
 export type IconName =
-  | 'slab' | 'driveway' | 'stairs' | 'tile' | 'bath' | 'kitchen' | 'hotwater' | 'gravel' | 'pipe'
+  | 'house' | 'slab' | 'driveway' | 'stairs' | 'tile' | 'bath' | 'kitchen' | 'hotwater' | 'gravel' | 'pipe'
   | 'file' | 'sheet' | 'dollar' | 'search' | 'arrow' | 'check' | 'info' | 'link' | 'print' | 'menu' | 'shield' | 'ruler' | 'grid';
 
 export type Category = {
@@ -114,7 +114,7 @@ export const TOOLS: Tool[] = [
     category: 'renovation-costs',
     icon: 'bath',
     ready: true,
-    related: ['kitchen-renovation-cost-calculator', 'tile-calculator'],
+    related: ['renovation-cost-calculator', 'kitchen-renovation-cost-calculator', 'tile-calculator'],
   },
   {
     slug: 'concrete-driveway-cost',
@@ -135,13 +135,22 @@ export const TOOLS: Tool[] = [
     related: ['bathroom-renovation-cost-calculator', 'concrete-calculator'],
   },
   {
+    slug: 'renovation-cost-calculator',
+    title: 'Home Renovation Cost',
+    blurb: 'Whole-house budget room by room or per m², with your own quotes.',
+    category: 'renovation-costs',
+    icon: 'house',
+    ready: true,
+    related: ['kitchen-renovation-cost-calculator', 'bathroom-renovation-cost-calculator', 'hot-water-system-replacement-cost'],
+  },
+  {
     slug: 'kitchen-renovation-cost-calculator',
     title: 'Kitchen Renovation Cost',
     blurb: 'Budget by finish level, benchtop and size, with your own quotes.',
     category: 'renovation-costs',
     icon: 'kitchen',
     ready: true,
-    related: ['bathroom-renovation-cost-calculator', 'tile-calculator'],
+    related: ['renovation-cost-calculator', 'bathroom-renovation-cost-calculator', 'tile-calculator'],
   },
   {
     slug: 'hot-water-system-replacement-cost',
@@ -191,6 +200,7 @@ export const PHOTOS: Record<string, { by: string; alt: string }> = {
   'concrete-driveway-cost': { by: 'Salvo Media', alt: 'Modern house with a wide concrete driveway' },
   'hot-water-system-replacement-cost': { by: 'Sergio Martins', alt: 'Hot water tank and heat pump unit on an exterior wall' },
   'pipe-fall-calculator': { by: 'Rose Galloway Green', alt: 'Water pipe laid in an open trench' },
+  'renovation-cost-calculator': { by: 'Milivoj Kuhar', alt: 'House interior being renovated, with exposed brick, props and a worker on a ladder' },
   'gravel-calculator': { by: 'Zoshua Colah', alt: 'Close-up of a pile of light grey crushed gravel' },
 };
 export const photo = (key: string) => (PHOTOS[key] ? { key, ...PHOTOS[key] } : undefined);

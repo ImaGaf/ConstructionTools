@@ -1,0 +1,479 @@
+---
+import CalculatorLayout, { type Faq, type TocItem } from '../layouts/CalculatorLayout.astro';
+import Icon from '../components/Icon.astro';
+import DiagramDefs from '../components/DiagramDefs.astro';
+
+const toc: TocItem[] = [
+  { id: 'how-much', label: 'How much does a renovation cost?' },
+  { id: 'room-by-room', label: 'Costs room by room' },
+  { id: 'per-m2', label: 'Cost per square metre' },
+  { id: 'budgeting', label: 'Contingency and hidden costs' },
+  { id: 'how-we-estimate', label: 'How we estimate' },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'How much does it cost to renovate a house in Australia?',
+    a: 'It depends far more on scope than on house size. A cosmetic refresh of paint, flooring and fittings can cost tens of thousands, while Three Birds Renovations puts a full house refresh with no structural changes at $120,000–$300,000+ in 2026. With the calculator, a mid-range refresh of a three-bedroom house with a new kitchen, two bathrooms, laundry, living area and three bedrooms comes to about $150,000 including a 15% contingency.',
+  },
+  {
+    q: 'What is the renovation cost per square metre in Australia?',
+    a: 'Your Property Guide’s 2026 figures for metro Australia, including GST, are about $2,000–$2,500 per m² for cosmetic work, $2,800–$4,500 per m² for mid-range and $5,000–$7,500+ per m² for structural or premium renovations. Per-m² rates suit major renovations where a builder reworks the whole area; for a refresh, room-by-room budgets are more accurate.',
+  },
+  {
+    q: 'How much does a kitchen and bathroom renovation cost together?',
+    a: 'Three Birds Renovations gives $50,000–$120,000+ for a kitchen and bathroom combined in 2026. Using this calculator’s typical figures, one mid-range kitchen ($35,000) and one mid-range bathroom ($27,500) come to $62,500 before contingency.',
+  },
+  {
+    q: 'How much contingency should I add to a renovation budget?',
+    a: 'Allow 10–15% on top of your quotes, or 15–20% for an older home or any structural work, as Your Property Guide recommends. Older houses can hide problems such as rotten framing, old wiring or asbestos that only show up once walls and floors are opened.',
+  },
+  {
+    q: 'Is it cheaper to renovate or knock down and rebuild?',
+    a: 'For a major renovation it can be close. Your Property Guide puts a volume-builder new home at $1,800–$2,800 per m² and a knock-down rebuild at $400,000–$900,000 plus demolition, against $5,000–$7,500+ per m² for a structural renovation. If your renovation quotes approach the cost of a new build, it is worth getting a knock-down rebuild quote too.',
+  },
+];
+
+const QUOTE_ROWS: { key: string; label: string }[] = [
+  { key: 'kitchen', label: 'Kitchen' },
+  { key: 'bath', label: 'Bathrooms' },
+  { key: 'laundry', label: 'Laundry' },
+  { key: 'living', label: 'Living areas' },
+  { key: 'bed', label: 'Bedrooms' },
+  { key: 'roof', label: 'New roof' },
+  { key: 'insul', label: 'Ceiling insulation' },
+];
+---
+<CalculatorLayout
+  slug="renovation-cost-calculator"
+  title="Renovation Cost Calculator Australia: Whole House (2026)"
+  description="Free home renovation cost calculator for Australia. Budget your renovation room by room or per m², add contingency and swap in your own quotes."
+  h1="Home Renovation Cost Calculator"
+  lede="Estimate what your home renovation will cost in Australia. Build the budget room by room, or price a major renovation per square metre, then replace any line with a real quote."
+  updated="2026-12-07"
+  quickAnswer="a mid-range refresh of a three-bedroom Australian house with a new kitchen, two bathrooms, laundry, living area and three bedrooms comes to about $130,500, or roughly $150,000 with a 15% contingency. Major renovations are usually quoted per square metre: about $2,800–$4,500 per m² for mid-range work in 2026."
+  toc={toc}
+  faqs={faqs}
+  cta={{ title: 'Ready to get quotes?', sub: 'Compare at least three licensed builders or renovators', href: '#budgeting' }}
+>
+  <div slot="inputs">
+    <div class="step">
+      <div class="step-head"><span class="n">1</span><h2 id="mode-h">How do you want to estimate?</h2></div>
+      <div class="seg" role="radiogroup" aria-labelledby="mode-h">
+        <label><input type="radio" name="mode" value="rooms" data-state checked />Room by room</label>
+        <label><input type="radio" name="mode" value="m2" data-state />By floor area (m²)</label>
+      </div>
+      <p class="note" style="margin: 8px 0 0;" id="mode-note"></p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="n">2</span><h2 id="tier-h">Finish level</h2></div>
+      <fieldset class="choice-grid" aria-labelledby="tier-h">
+        <label class="choice">
+          <input type="radio" name="tier" value="cosmetic" data-state />
+          <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="10" y="8" width="30" height="10" rx="2"></rect><path d="M40 13h6v8H25v13"></path><rect x="22" y="30" width="6" height="6"></rect></svg>
+          <span class="t">Cosmetic</span>
+          <span class="d">Paint, flooring, fittings, same layout</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="tier" value="mid" data-state checked />
+          <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 20 32 6l24 14"></path><path d="M12 18v16h40V18"></path><path d="M28 34v-9h8v9"></path></svg>
+          <span class="t">Mid-range</span>
+          <span class="d">New kitchen and bathrooms, quality finishes</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="tier" value="premium" data-state />
+          <svg width="64" height="40" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 22 22 8l18 14"></path><path d="M8 20v14h28V20"></path><path d="M36 20h22v14H36"></path><path d="M44 26h8"></path></svg>
+          <span class="t">Premium</span>
+          <span class="d">Designer finishes, replanning, structural work</span>
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="step" data-mode="rooms">
+      <div class="step-head"><span class="n">3</span><h2>Rooms to renovate</h2></div>
+      <div class="fields">
+        <div><label for="kitchen">Kitchens</label><div class="field"><input id="kitchen" type="number" inputmode="numeric" min="0" max="3" step="1" value="1" data-state /><span class="unit">no.</span></div></div>
+        <div><label for="bath">Bathrooms</label><div class="field"><input id="bath" type="number" inputmode="numeric" min="0" max="6" step="1" value="2" data-state /><span class="unit">no.</span></div></div>
+        <div><label for="laundry">Laundries</label><div class="field"><input id="laundry" type="number" inputmode="numeric" min="0" max="2" step="1" value="1" data-state /><span class="unit">no.</span></div></div>
+        <div><label for="living">Living areas</label><div class="field"><input id="living" type="number" inputmode="numeric" min="0" max="6" step="1" value="1" data-state /><span class="unit">no.</span></div></div>
+        <div><label for="bed">Bedrooms</label><div class="field"><input id="bed" type="number" inputmode="numeric" min="0" max="8" step="1" value="3" data-state /><span class="unit">no.</span></div></div>
+      </div>
+      <div class="toggles" style="margin-top: 14px;">
+        <label class="toggle"><input type="checkbox" id="roof" data-state /><span><span class="t">New Colorbond roof</span><span class="d">Replace the roof sheeting on a typical house</span></span></label>
+        <label class="toggle"><input type="checkbox" id="insul" data-state /><span><span class="t">Ceiling insulation</span><span class="d">Supplied and installed</span></span></label>
+      </div>
+    </div>
+
+    <div class="step" data-mode="m2" hidden>
+      <div class="step-head"><span class="n">3</span><h2>Area to renovate</h2></div>
+      <div class="fields">
+        <div><label for="area">Floor area</label><div class="field"><input id="area" type="number" inputmode="decimal" min="0" step="5" value="100" data-state /><span class="unit">m²</span></div></div>
+      </div>
+      <p class="note" style="margin: 8px 0 0;">Only the floor area being renovated, not the whole house.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head"><span class="n">4</span><h2>Location and contingency</h2></div>
+      <div class="options">
+        <div>
+          <div class="opt-label" id="loc-l">Location</div>
+          <div class="seg" role="radiogroup" aria-labelledby="loc-l">
+            <label><input type="radio" name="loc" value="metro" data-state checked />Capital city</label>
+            <label><input type="radio" name="loc" value="regional" data-state />Regional (+10%)</label>
+          </div>
+        </div>
+        <div>
+          <div class="opt-label" id="cont-l">Contingency</div>
+          <div class="seg" role="radiogroup" aria-labelledby="cont-l">
+            <label><input type="radio" name="cont" value="10" data-state />10%</label>
+            <label><input type="radio" name="cont" value="15" data-state checked />15%</label>
+            <label><input type="radio" name="cont" value="20" data-state />20%</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" data-mode="rooms">
+      <div class="step-head"><span class="n">5</span><h2>Your quotes <span class="muted" style="font-weight: 400; font-size: 15px;">(optional)</span></h2></div>
+      <p class="note" style="margin: -6px 0 12px;">Got a real price? Type the total for that line to replace our estimate.</p>
+      <div class="quotes">
+        {QUOTE_ROWS.map((r) => (
+          <div class="quote-row" data-line={r.key}>
+            <label for={`q-${r.key}`}>{r.label}</label>
+            <div class="field"><span class="unit" style="padding: 0 6px 0 0;">$</span><input id={`q-${r.key}`} type="number" inputmode="decimal" min="0" step="100" data-state /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div slot="result">
+    <div class="diagram">
+      <DiagramDefs />
+      <svg viewBox="0 0 380 170" role="img" aria-labelledby="dg-reno">
+        <title id="dg-reno">Schematic house plan showing the rooms included in the estimate (not to scale)</title>
+        <g id="g-reno"></g>
+      </svg>
+    </div>
+
+    <div class="result-body" aria-live="polite">
+      <div class="big"><div class="k">Estimated total</div><div class="v" id="r-total">–</div></div>
+      <p class="range-note" id="r-range"></p>
+      <div class="stats">
+        <div class="stat stat-plan"><div class="k">Works</div><div class="v" id="r-sub" style="font-size: 24px;">–</div></div>
+        <div class="stat stat-accent"><div class="k" id="r-cont-k">Contingency</div><div class="v" id="r-cont" style="font-size: 24px;">–</div></div>
+      </div>
+      <ul class="breakdown" id="r-breakdown" aria-label="Cost breakdown"></ul>
+      <p class="working" id="r-working"></p>
+      <div class="result-actions">
+        <button type="button" class="btn" id="copy-link"><Icon name="link" size={18} />Copy link to result</button>
+        <button type="button" class="btn icon-btn" id="print" aria-label="Print result"><Icon name="print" size={18} /></button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </div>
+  </div>
+
+  <section id="how-much">
+    <h2>How much does a home renovation cost in Australia?</h2>
+    <p>
+      Scope matters more than the size of the house. Repainting and new flooring is a very
+      different job from a new kitchen and bathrooms, and both are far from moving walls or
+      adding a storey. Published 2026 guides group renovations into three levels:
+    </p>
+    <div class="table-card">
+      <table>
+        <thead><tr><th scope="col">Level</th><th scope="col">Per m² (metro, incl. GST)</th><th scope="col">What it usually covers</th></tr></thead>
+        <tbody>
+          <tr><td>Cosmetic</td><td>$2,000–$2,500</td><td>Paint, flooring, tapware, lighting</td></tr>
+          <tr><td>Mid-range</td><td>$2,800–$4,500</td><td>Plus a new kitchen, a bathroom and some replanning</td></tr>
+          <tr><td>Structural or premium</td><td>$5,000–$7,500+</td><td>Architect-designed, structural changes, services re-run</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Your Property Guide, figures at 30 September 2026. Three Birds Renovations puts a full house refresh with no structural changes at $120,000–$300,000+, and major structural work or extensions at $300,000–$700,000+.</p>
+    <p>
+      Building costs have not come back down: Your Property Guide reports that ABS house
+      construction prices rose 5.9% in the year to June 2026. Treat any older quote or article
+      with care, and check figures against current quotes.
+    </p>
+  </section>
+
+  <section id="room-by-room">
+    <h2>Renovation costs room by room</h2>
+    <p>
+      For a refresh, adding up the rooms gives a better budget than a per-m² rate. These are the
+      ranges the calculator uses, before contingency:
+    </p>
+    <div class="table-card">
+      <table>
+        <thead><tr><th scope="col">Room</th><th scope="col">Cosmetic</th><th scope="col">Mid-range</th><th scope="col">Premium</th></tr></thead>
+        <tbody>
+          <tr><td>Kitchen</td><td>$12,000–$25,000</td><td>$25,000–$45,000</td><td>$45,000–$80,000</td></tr>
+          <tr><td>Bathroom</td><td>$10,000–$20,000</td><td>$20,000–$35,000</td><td>$35,000–$55,000</td></tr>
+          <tr><td>Laundry</td><td colspan="3">$10,000–$19,000 (white goods extra)</td></tr>
+          <tr><td>Living area</td><td colspan="3">$7,000–$15,000+</td></tr>
+          <tr><td>Bedroom</td><td>$1,000–$2,000</td><td colspan="2">$4,000–$6,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      The kitchen and bathroom are where the money goes. For a closer figure on either, use the
+      <a href="/kitchen-renovation-cost-calculator/">kitchen renovation cost calculator</a> or the
+      <a href="/bathroom-renovation-cost-calculator/">bathroom renovation cost calculator</a>, which
+      price benchtops, tiles, fixtures and trades separately. If the hot water system is due too,
+      see the <a href="/hot-water-system-replacement-cost/">hot water replacement cost guide</a>.
+    </p>
+  </section>
+
+  <section id="per-m2">
+    <h2>Renovation cost per square metre</h2>
+    <p>
+      Builders price major renovations per square metre of floor area being worked on, because
+      the trades, structure and services scale with the area. Use the
+      <em>By floor area</em> option above when you are gutting rooms, replanning or extending.
+    </p>
+    <div class="step-cards">
+      <div><b>STEP 1</b>Measure the floor area being renovated in m², not the whole house.</div>
+      <div><b>STEP 2</b>Pick the level: cosmetic, mid-range or structural/premium.</div>
+      <div><b>STEP 3</b>Multiply the area by the per-m² rate, then add 10–20% contingency.</div>
+    </div>
+    <p>
+      Capital cities sit close together. Caulfield Krivanek Architecture's June 2026 cost indicator,
+      as reported by Your Property Guide, puts Melbourne 1% below Sydney, Brisbane 4% above and
+      Perth 5% above, with Adelaide and Hobart level. Regional areas run 5–15% higher, so the
+      calculator adds 10% for a regional location.
+    </p>
+    <p class="note">Extensions cost more per m² than renovating existing rooms: Your Property Guide gives $3,500–$5,500 per m² for a ground-floor extension and $4,500–$7,000 per m² for a second storey.</p>
+  </section>
+
+  <section id="budgeting">
+    <h2>Contingency and hidden costs</h2>
+    <ul class="checklist">
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Contingency.</strong> Allow 10–15% on every quote, or 15–20% for older homes and structural work.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Scope creep.</strong> Budget another 3–7% for the changes you will decide on along the way.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Before building starts.</strong> Design, engineering, approvals and certification typically add 8–15% of the project cost.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Asbestos.</strong> Homes built before 1990 may contain asbestos. Have suspect materials tested before demolition and removed by a licensed removalist.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Licensed trades.</strong> Structural, plumbing, gas and electrical work must be done by licensed tradespeople, and wall removal needs an engineer's advice.</span></li>
+    </ul>
+    <div class="callout">
+      <strong>Get at least three quotes</strong>
+      Ask each builder to itemise the price by room or trade. It makes quotes comparable, shows what
+      is excluded, and lets you enter the real figures in the calculator.
+    </div>
+  </section>
+
+  <section id="how-we-estimate">
+    <h2>How we estimate</h2>
+    <ul class="checklist">
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Kitchen and bathroom:</strong> the middle of the published range for the level you pick, the same ranges as our kitchen and bathroom calculators.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Laundry and living areas:</strong> only one published range exists for each, so cosmetic uses its low end, mid-range its middle and premium its high end. <strong>Bedrooms:</strong> the middle of Canstar's range for cosmetic, then the middle and high end of Three Birds' range.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Roof and insulation:</strong> the low end, middle and high end of whatsthedamage.com.au's Melbourne ranges for a Colorbond roof ($14,700–$31,500) and ceiling insulation ($1,250–$4,200). Its Sydney roof range is higher ($16,100–$34,500) and Hobart's lower ($12,600–$27,000).</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Per m²:</strong> floor area × the middle of Your Property Guide's range for the level, with the range shown under the result.</span></li>
+      <li><Icon name="check" size={20} stroke={2.2} /><span><strong>Regional:</strong> +10%, the middle of the 5–15% regional loading. <strong>Contingency:</strong> 10%, 15% or 20%, added last.</span></li>
+    </ul>
+    <p class="note" style="margin-top: 16px;">
+      Sources (checked 7 December 2026):
+      <a href="https://www.yourpropertyguide.com.au/guides/renovation-cost-australia-2026" rel="noopener">Your Property Guide, Renovation cost Australia 2026</a> (figures at 30 Sep 2026, citing Archicentre Australia, Caulfield Krivanek Architecture, Canstar and others),
+      <a href="https://www.threebirdsrenovations.com/blog/how-much-does-a-home-renovation-cost-in-2026" rel="noopener">Three Birds Renovations, home renovation cost 2026</a>,
+      <a href="https://whatsthedamage.com.au/homeowner-hub/full-home-renovation-cost-australia/" rel="noopener">whatsthedamage.com.au, full home renovation cost</a>.
+      Kitchen and bathroom ranges as listed on our kitchen and bathroom calculators.
+      Prices include GST where the source says so. Estimates are a guide only and do not replace quotes.
+    </p>
+  </section>
+</CalculatorLayout>
+
+<script>
+  import { canvas, dim, el, label } from '../lib/diagrams';
+  import { bindCalculator, num, fmt, setText, aud, type State } from '../lib/calc';
+
+  type Tier = 'cosmetic' | 'mid' | 'premium';
+  const TI: Record<Tier, number> = { cosmetic: 0, mid: 1, premium: 2 };
+  type Band = [number, number]; // [bajo, alto] publicado
+
+  // Rangos por nivel [cosmetic, mid, premium] — ver "How we estimate"
+  // Cocina: whatsthedamage.com.au (igual que la calculadora de cocina)
+  const KITCHEN: Band[] = [[12000, 25000], [25000, 45000], [45000, 80000]];
+  // Baño: Canstar / Three Birds / Domain (igual que la calculadora de baño)
+  const BATH: Band[] = [[10000, 20000], [20000, 35000], [35000, 55000]];
+  // Lavandería: Archicentre 2026 vía Your Property Guide, un solo rango
+  const LAUNDRY: Band = [10000, 19000];
+  // Living: Canstar (ene 2025) vía Your Property Guide, un solo rango
+  const LIVING: Band = [7000, 15000];
+  // Dormitorio: Canstar $1k–$2k (cosmético); Three Birds 2026 $4k–$6k (mid/premium)
+  const BED: Band[] = [[1000, 2000], [4000, 6000], [4000, 6000]];
+  // Techo Colorbond y aislación de cielo: whatsthedamage.com.au, guía de Melbourne
+  const ROOF: Band = [14700, 31500];
+  const INSUL: Band = [1250, 4200];
+  // Por m², metro Australia incl. GST, al 30 sep 2026 (Your Property Guide)
+  const PER_M2: Band[] = [[2000, 2500], [2800, 4500], [5000, 7500]];
+  const REGIONAL = 0.10; // punto medio de +5–15% (CKA vía Your Property Guide)
+
+  const mid = (b: Band) => (b[0] + b[1]) / 2;
+  // Rango único → bajo / medio / alto según el nivel
+  const pick = (b: Band, i: number) => [b[0], mid(b), b[1]][i];
+
+  const LABELS: Record<string, string> = {
+    kitchen: 'Kitchen', bath: 'Bathrooms', laundry: 'Laundry', living: 'Living areas',
+    bed: 'Bedrooms', roof: 'New roof', insul: 'Ceiling insulation', area: 'Renovation works',
+  };
+  const TIER_NAME: Record<Tier, string> = { cosmetic: 'Cosmetic', mid: 'Mid-range', premium: 'Premium' };
+
+  type Line = { key: string; value: number; lo: number; hi: number; own: boolean; n?: number };
+
+  function drawRooms(lines: Line[], roof: boolean, insul: boolean) {
+    const add = canvas('g-reno');
+    if (!add) return;
+    const rooms = lines.filter((l) => !['roof', 'insul'].includes(l.key));
+    const fills: Record<string, string> = {
+      kitchen: 'url(#pat-concrete-top)', bath: 'url(#pat-cut)', laundry: 'url(#pat-cut)',
+      living: 'url(#pat-timber)', bed: 'url(#pat-timber)',
+    };
+    const x0 = 40, y0 = 58, W = 300, H = 92;
+    // Techo
+    add(el('path', { d: `M${x0 - 8} ${y0} L${x0 + W / 2} ${y0 - 36} L${x0 + W + 8} ${y0}`, fill: roof ? 'url(#pat-concrete)' : 'none', stroke: '#24456e', 'stroke-width': roof ? 1.6 : 1, 'stroke-dasharray': roof ? '' : '4 3' }));
+    if (insul) add(el('path', { d: `M${x0 + 10} ${y0 - 4} q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0`, stroke: '#c2410c', 'stroke-width': 1.2, fill: 'none' }));
+    // Muros exteriores
+    add(el('rect', { x: x0 - 4, y: y0 - 4, width: W + 8, height: H + 8, fill: 'url(#pat-wall)' }));
+    add(el('rect', { x: x0, y: y0, width: W, height: H, fill: '#f1ece4' }));
+    const tiles: { key: string; text: string }[] = [];
+    rooms.forEach((r) => {
+      const n = r.n ?? 1;
+      for (let k = 0; k < Math.min(n, 4); k++) tiles.push({ key: r.key, text: k === 0 ? `${LABELS[r.key].replace(/s$/, '')}${n > 1 ? ` ×${n}` : ''}` : '' });
+    });
+    if (!tiles.length) {
+      label(add, x0 + W / 2, y0 + H / 2 + 4, 'No rooms selected', 'dg-note');
+    } else {
+      const cols = Math.min(tiles.length, Math.ceil(tiles.length / 2));
+      const rows = Math.ceil(tiles.length / cols);
+      const tw = W / cols, th = H / rows;
+      tiles.forEach((t, i) => {
+        const cx = x0 + (i % cols) * tw, cy = y0 + Math.floor(i / cols) * th;
+        add(el('rect', { x: cx + 2, y: cy + 2, width: tw - 4, height: th - 4, fill: fills[t.key] ?? '#fff', class: 'dg-line', 'stroke-width': 1 }));
+        if (t.text) {
+          add(el('rect', { x: cx + tw / 2 - Math.min(tw - 10, t.text.length * 5.6 + 8) / 2, y: cy + th / 2 - 8, width: Math.min(tw - 10, t.text.length * 5.6 + 8), height: 14, fill: '#fff', opacity: 0.9 }));
+          label(add, cx + tw / 2, cy + th / 2 + 3, t.text, 'dg-note');
+        }
+      });
+    }
+    label(add, 12, 14, 'SCHEMATIC PLAN', 'dg-label', 'start');
+    label(add, 368, 14, 'not to scale', 'dg-note', 'end');
+  }
+
+  function drawArea(area: number) {
+    const add = canvas('g-reno');
+    if (!add || area <= 0) return;
+    const L = Math.sqrt(area * 1.6), Wd = area / L;
+    const s = Math.min(240 / L, 104 / Wd);
+    const w = L * s, h = Wd * s, x = 70 + (240 - w) / 2, y = 30 + (104 - h) / 2;
+    add(el('rect', { x: x - 4, y: y - 4, width: w + 8, height: h + 8, fill: 'url(#pat-wall)' }));
+    add(el('rect', { x, y, width: w, height: h, fill: 'url(#pat-timber)', class: 'dg-line', 'stroke-width': 1 }));
+    add(el('rect', { x: x + w / 2 - 34, y: y + h / 2 - 9, width: 68, height: 16, fill: '#fff', opacity: 0.9 }));
+    label(add, x + w / 2, y + h / 2 + 3, `${fmt(area, 0)} m²`, 'dg-note');
+    dim(add, x, y + h + 4, x + w, y + h + 4, `${fmt(L, 1)} m`, 12);
+    dim(add, x - 4, y + h, x - 4, y, `${fmt(Wd, 1)} m`, -12);
+    label(add, 12, 14, 'FLOOR AREA', 'dg-label', 'start');
+    label(add, 368, 14, 'equivalent rectangle', 'dg-note', 'end');
+  }
+
+  function render(s: State) {
+    const mode = s.mode === 'm2' ? 'm2' : 'rooms';
+    const tier = (['cosmetic', 'mid', 'premium'].includes(s.tier) ? s.tier : 'mid') as Tier;
+    const i = TI[tier];
+    const regional = s.loc === 'regional' ? REGIONAL : 0;
+    const cont = num(s.cont || '15') / 100;
+    document.querySelectorAll<HTMLElement>('[data-mode]').forEach((e) => (e.hidden = e.dataset.mode !== mode));
+    setText('mode-note', mode === 'rooms'
+      ? 'Best for a refresh: add up the rooms you are changing.'
+      : 'Best for major renovations, where a builder reworks the whole area.');
+
+    const lines: Line[] = [];
+    if (mode === 'rooms') {
+      const add = (key: string, n: number, band: Band, typical: number) => {
+        if (n <= 0) return;
+        const own = s[`q-${key}`] !== undefined && s[`q-${key}`] !== '';
+        const est = typical * n * (1 + regional);
+        const input = document.getElementById(`q-${key}`) as HTMLInputElement | null;
+        if (input) input.placeholder = Math.round(est).toLocaleString('en-AU');
+        lines.push({ key, n, own, value: own ? num(s[`q-${key}`]) : est, lo: band[0] * n * (1 + regional), hi: band[1] * n * (1 + regional) });
+      };
+      const cnt = (k: string) => Math.max(0, Math.round(num(s[k])));
+      add('kitchen', cnt('kitchen'), KITCHEN[i], mid(KITCHEN[i]));
+      add('bath', cnt('bath'), BATH[i], mid(BATH[i]));
+      add('laundry', cnt('laundry'), LAUNDRY, pick(LAUNDRY, i));
+      add('living', cnt('living'), LIVING, pick(LIVING, i));
+      add('bed', cnt('bed'), BED[i], i === 2 ? BED[i][1] : mid(BED[i]));
+      if (s.roof === '1') add('roof', 1, ROOF, pick(ROOF, i));
+      if (s.insul === '1') add('insul', 1, INSUL, pick(INSUL, i));
+      document.querySelectorAll<HTMLElement>('.quote-row[data-line]').forEach((row) => {
+        row.hidden = !lines.some((l) => l.key === row.dataset.line);
+      });
+    } else {
+      const area = num(s.area);
+      if (area > 0) {
+        const b = PER_M2[i];
+        lines.push({ key: 'area', own: false, value: mid(b) * area * (1 + regional), lo: b[0] * area * (1 + regional), hi: b[1] * area * (1 + regional) });
+      }
+    }
+
+    const sub = lines.reduce((a, l) => a + l.value, 0);
+    const contingency = sub * cont;
+    const total = sub + contingency;
+    const lo = lines.reduce((a, l) => a + (l.own ? l.value : l.lo), 0);
+    const hi = lines.reduce((a, l) => a + (l.own ? l.value : l.hi), 0);
+    const ok = sub > 0;
+    const r100 = (n: number) => Math.round(n / 100) * 100;
+
+    setText('r-total', ok ? aud(r100(total)) : '–');
+    setText('r-range', ok
+      ? `Range from the published figures for a ${tier === 'mid' ? 'mid-range' : tier} renovation${regional ? ' (regional)' : ''}, before contingency: ${aud(r100(lo))}–${aud(r100(hi))}.`
+      : '');
+    setText('r-sub', ok ? aud(sub) : '–');
+    setText('r-cont-k', `Contingency (${Math.round(cont * 100)}%)`);
+    setText('r-cont', ok ? aud(contingency) : '–');
+
+    const max = Math.max(...lines.map((l) => l.value), 1);
+    const list = document.getElementById('r-breakdown');
+    if (list) {
+      list.replaceChildren(...[...lines].sort((a, b) => b.value - a.value).map((l) => {
+        const li = document.createElement('li');
+        if (l.own) li.className = 'own';
+        const row = document.createElement('div');
+        row.className = 'row';
+        const name = document.createElement('span');
+        name.textContent = `${LABELS[l.key]}${l.n && l.n > 1 ? ` (${l.n})` : ''}${l.own ? ' (your quote)' : ''}`;
+        const val = document.createElement('strong');
+        val.textContent = aud(l.value);
+        row.append(name, val);
+        const bar = document.createElement('div');
+        bar.className = 'bar';
+        const fill = document.createElement('i');
+        fill.style.width = `${(l.value / max) * 100}%`;
+        bar.append(fill);
+        li.append(row, bar);
+        return li;
+      }));
+    }
+
+    const reg = regional ? ` × 1.10 regional` : '';
+    let working = 'Add at least one room, or enter the floor area, to see the working.';
+    if (ok && mode === 'm2') {
+      const b = PER_M2[i];
+      working = `${fmt(num(s.area), 0)} m² × $${mid(b).toLocaleString('en-AU')}/m² (middle of $${b[0].toLocaleString('en-AU')}–$${b[1].toLocaleString('en-AU')})${reg} = ${aud(sub)} + ${Math.round(cont * 100)}% contingency ${aud(contingency)} = ${aud(total)}`;
+    } else if (ok) {
+      working = `${lines.map((l) => l.own ? `${LABELS[l.key]} your quote ${aud(l.value)}` : `${LABELS[l.key]}${l.n && l.n > 1 ? ` ${l.n} ×` : ''} ${aud(l.value / (l.n ?? 1))}`).join(' + ')}${reg ? ' (incl. regional +10%)' : ''} = ${aud(sub)} + ${Math.round(cont * 100)}% contingency ${aud(contingency)} = ${aud(total)}`;
+    }
+    setText('r-working', working);
+
+    if (mode === 'rooms') drawRooms(lines, s.roof === '1', s.insul === '1');
+    else drawArea(num(s.area));
+
+    const desc = mode === 'm2' ? `${fmt(num(s.area), 0)} m²` : `${lines.filter((l) => !['roof', 'insul'].includes(l.key)).reduce((a, l) => a + (l.n ?? 1), 0)} rooms`;
+    setText('mbar-k', `${TIER_NAME[tier]} · ${desc}`);
+    const v = document.getElementById('mbar-v');
+    if (v) v.innerHTML = ok ? `${aud(r100(total))} <span>· incl. ${Math.round(cont * 100)}%</span>` : '–';
+  }
+
+  const root = document.getElementById('calc');
+  if (root) bindCalculator(root, render);
+</script>
