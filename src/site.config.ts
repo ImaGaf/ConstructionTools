@@ -164,7 +164,7 @@ export const TOOLS: Tool[] = [
   {
     slug: 'gravel-calculator',
     title: 'Gravel, Soil & Sand',
-    blurb: 'Cubic metres and tonnes of gravel, road base, sand, soil or mulch.',
+    blurb: 'Cubic metres and tonnes of gravel, road base, crushed rock, sand, loam, soil or mulch.',
     category: 'materials',
     icon: 'gravel',
     ready: true,

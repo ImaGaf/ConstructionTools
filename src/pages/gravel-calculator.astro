@@ -6,6 +6,7 @@ import DiagramDefs from '../components/DiagramDefs.astro';
 const toc: TocItem[] = [
   { id: 'how-to-calculate', label: 'How to calculate' },
   { id: 'tonnes-per-m3', label: 'Tonnes per m³' },
+  { id: 'other-materials', label: 'Crushed rock, loam and rubble' },
   { id: 'how-deep', label: 'How deep to spread it' },
   { id: 'buying', label: 'Buying by m³ or tonne' },
   { id: 'gravel-driveway', label: 'Gravel driveways' },
@@ -30,6 +31,10 @@ const faqs: Faq[] = [
     a: 'Multiply the area by the compacted depth your landscaper specifies. A 10 m × 3 m driveway at 100 mm deep is 3 m³; with a 10% allowance that is 3.3 m³, so order 3.5 m³, about 5.6 tonnes at 1.6 t/m³. Road base compacts, so confirm the allowance with your supplier.',
   },
   {
+    q: 'Can I use this as a crushed rock, sandy loam or rubble calculator?',
+    a: 'Yes. The volume maths is the same for any loose material: area × depth, plus an allowance. Choose Gravel or Road base for crushed rock, Soil or Sand for sandy loam, and Road base for recycled rubble fill, then type your supplier’s tonnes per m³ into the density box, because these products vary more than plain gravel.',
+  },
+  {
     q: 'How do I convert tonnes to cubic metres?',
     a: 'Divide the tonnes by the material’s density. For example, 3 tonnes of road base at 1.6 t/m³ is 3 ÷ 1.6 = 1.9 m³. To go from cubic metres to tonnes, multiply instead.',
   },
@@ -41,17 +46,17 @@ const MATERIALS = [
   { key: 'pebbles', t: 'Pebbles', d: 'Decorative stones', svg: '<ellipse cx="18" cy="26" rx="7" ry="5"/><ellipse cx="34" cy="24" rx="8" ry="6"/><ellipse cx="49" cy="27" rx="6" ry="4"/><path d="M8 34h48"/>' },
   { key: 'roadbase', t: 'Road base', d: 'Road base, crusher dust', svg: '<path d="M8 34h48M8 28h48"/><path d="M14 28l3-4 3 4M30 28l2-3 3 3M44 28l3-4 3 4"/>' },
   { key: 'sand', t: 'Sand', d: 'Paving, brickies, washed', svg: '<path d="M8 34h48"/><path d="M10 34c8-12 36-12 44 0"/><path d="M24 27h1M32 25h1M40 28h1"/>' },
-  { key: 'soil', t: 'Soil', d: 'Garden soil, turf underlay', svg: '<path d="M8 34h48"/><path d="M10 34c6-10 38-10 44 0"/><path d="M32 24v-10M32 18c-4-4-8-3-9 0M32 16c4-4 8-3 9 0"/>' },
+  { key: 'soil', t: 'Soil', d: 'Garden soil, loam, underlay', svg: '<path d="M8 34h48"/><path d="M10 34c6-10 38-10 44 0"/><path d="M32 24v-10M32 18c-4-4-8-3-9 0M32 16c4-4 8-3 9 0"/>' },
   { key: 'mulch', t: 'Mulch', d: 'Bark, woodchip', svg: '<path d="M8 34h48"/><path d="M12 30l8-3M24 32l9 1M36 29l8-2M46 32l7-1M18 26l6 2M40 25l6 1"/>' },
 ];
 ---
 <CalculatorLayout
   slug="gravel-calculator"
-  title="Gravel Calculator: m³ and Tonnes (Soil, Sand, Mulch)"
-  description="Free gravel calculator for Australia. Work out cubic metres and tonnes of gravel, road base, sand, soil or mulch, and the cost of your order."
-  h1="Gravel Calculator"
-  lede="Work out how many cubic metres and tonnes of gravel, road base, sand, soil or mulch to order for a path, driveway, garden bed or lawn base."
-  updated="2026-11-22"
+  title="Gravel & Road Base Calculator: m³ and Tonnes (Australia)"
+  description="Free gravel calculator for Australia: cubic metres and tonnes of gravel, road base, crushed rock, sand, loam, soil or mulch, and the cost of your order."
+  h1="Gravel & Road Base Calculator"
+  lede="Work out how many cubic metres and tonnes of gravel, road base, crushed rock, sand, loam, soil or mulch to order for a path, driveway, garden bed or lawn base."
+  updated="2026-12-07"
   quickAnswer="multiply the area by the depth to get cubic metres, add about 10% for spreading and settling, and multiply by the density for tonnes. A 10 m² path 50 mm deep needs 0.5 m³ of gravel, plus 10% is 0.55 m³, about 0.8 tonnes at 1.5 t/m³."
   toc={toc}
   faqs={faqs}
@@ -177,6 +182,27 @@ const MATERIALS = [
       </table>
     </div>
     <p class="note">Moisture and how tightly the material is packed change the weight. Yellow Pages notes that soil is about 1.5 t/m³, closer to 2 t/m³ when firmly packed and about 1.25 t/m³ when loose. If your supplier gives a different figure, enter it in the calculator.</p>
+  </section>
+
+  <section id="other-materials">
+    <h2>Crushed rock, sandy loam and rubble calculator</h2>
+    <p>
+      Every loose material is worked out the same way: area × depth gives cubic metres, and
+      cubic metres × density gives tonnes. Pick the closest material above and, where the
+      product varies, type your supplier's own tonnes per m³ into the density box.
+    </p>
+    <div class="table-card">
+      <table>
+        <thead><tr><th scope="col">If you are ordering</th><th scope="col">Choose</th><th scope="col">Density to use</th></tr></thead>
+        <tbody>
+          <tr><td>Crushed rock, blue metal, aggregate</td><td>Gravel</td><td>1.5 t/m³ default, or your supplier's figure</td></tr>
+          <tr><td>Crushed rock road base, crusher dust</td><td>Road base</td><td>1.6 t/m³ default, or your supplier's figure</td></tr>
+          <tr><td>Sandy loam, brickies loam</td><td>Sand or Soil</td><td>Nuway lists brickies loam at 1.5 t/m³</td></tr>
+          <tr><td>Recycled rubble or crushed concrete fill</td><td>Road base</td><td>Ask the supplier: recycled products vary</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The density box overrides the default for the material you picked, and the working line under the result shows which figure was used.</p>
   </section>
 
   <section id="how-deep">
